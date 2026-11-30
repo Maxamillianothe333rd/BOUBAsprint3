@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bkmpoeih1uyvu" path="res://scripts/brainwasheddude.gd" id="1_byep6"]
 [ext_resource type="Texture2D" uid="uid://c3bq480mtkw0v" path="res://assets/images/enemy/sheets/mind_control/Mind_control_sprint.png" id="1_evw45"]
+[ext_resource type="Texture2D" uid="uid://b23d5ckkfknql" path="res://assets/images/enemy/sheets/mind_control/Mind_Control_damage.png" id="3_qcrie"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_byep6"]
 atlas = ExtResource("1_evw45")
@@ -27,6 +28,46 @@ region = Rect2(0, 64, 64, 64)
 atlas = ExtResource("1_evw45")
 region = Rect2(64, 64, 64, 64)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wmgvg"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nyej0"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_tfels"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_24ydq"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mv8sa"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0inkq"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ti70q"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kht3u"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8hi2d"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(0, 128, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_clvr2"]
+atlas = ExtResource("3_qcrie")
+region = Rect2(64, 128, 64, 64)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_vyxil"]
 animations = [{
 "frames": [{
@@ -51,16 +92,48 @@ animations = [{
 "loop": 1,
 "name": &"Chasing",
 "speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wmgvg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nyej0")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_tfels")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_24ydq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mv8sa")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0inkq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ti70q")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kht3u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8hi2d")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_clvr2")
+}],
+"loop": 0,
+"name": &"Death",
+"speed": 16.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vyxil"]
 size = Vector2(32, 33)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynsgh"]
-size = Vector2(34, 33)
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_byep6"]
-size = Vector2(46, 36)
+size = Vector2(41, 34)
 
 [node name="Brainwashed" type="CharacterBody2D" unique_id=12700795]
 script = ExtResource("1_byep6")
@@ -69,23 +142,19 @@ metadata/_edit_group_ = true
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1601701844]
 texture_filter = 1
 sprite_frames = SubResource("SpriteFrames_vyxil")
-animation = &"Chasing"
+animation = &"Death"
 autoplay = "Chasing"
-frame_progress = 0.7432346
 
-[node name="HurtBox" type="CollisionShape2D" parent="." unique_id=819183972]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=819183972]
 position = Vector2(-1, -2.5)
 shape = SubResource("RectangleShape2D_vyxil")
 
 [node name="hitBox" type="Area2D" parent="." unique_id=428791069]
+collision_layer = 24
+collision_mask = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitBox" unique_id=1724067876]
-position = Vector2(0, -2.5)
+position = Vector2(0.5, -3)
 shape = SubResource("RectangleShape2D_ynsgh")
 
-[node name="Area2D" type="Area2D" parent="." unique_id=885848332]
-position = Vector2(0, -2.5)
-
-[node name="SensePlayer" type="CollisionShape2D" parent="Area2D" unique_id=1360153870]
-position = Vector2(-13, 0)
-shape = SubResource("RectangleShape2D_byep6")
+[connection signal="area_entered" from="hitBox" to="." method="_on_hit_box_area_entered"]

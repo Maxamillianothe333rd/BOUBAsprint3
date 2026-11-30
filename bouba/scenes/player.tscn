@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://7qsl5gegup0m"]
 
 [ext_resource type="Script" uid="uid://rju5wx713ff5" path="res://scripts/player.gd" id="1_qlg0r"]
+[ext_resource type="Texture2D" uid="uid://hx5jgk5wsgjl" path="res://assets/images/player/sheets/Bouba_attack.png" id="2_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://cl2apnxkr7d48" path="res://assets/images/player/sheets/Bouba_crouch.png" id="2_d2wvv"]
 [ext_resource type="Texture2D" uid="uid://bir1soc7ekmkq" path="res://assets/images/player/sheets/Bouba_game_over.png" id="3_3v2ag"]
 [ext_resource type="Texture2D" uid="uid://beksuwtbbtaim" path="res://assets/images/player/sheets/Bouba_getting_hurt.png" id="4_jej6c"]
@@ -11,6 +12,18 @@
 [ext_resource type="Texture2D" uid="uid://cil6uidt25um0" path="res://assets/images/player/sheets/Bouba_skidding.png" id="9_fulsm"]
 [ext_resource type="Texture2D" uid="uid://c4koy0qt7cwns" path="res://assets/images/player/sheets/Bouba_sprint.png" id="10_4r5pv"]
 [ext_resource type="Texture2D" uid="uid://cw46nej3koc7r" path="res://assets/images/player/sheets/Bouba_Victory_backflip.png" id="11_60mlk"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ujl30"]
+atlas = ExtResource("2_3v2ag")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31cv2"]
+atlas = ExtResource("2_3v2ag")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pf23h"]
+atlas = ExtResource("2_3v2ag")
+region = Rect2(128, 0, 64, 64)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_qqwal"]
 atlas = ExtResource("2_d2wvv")
@@ -1268,6 +1281,20 @@ region = Rect2(0, 640, 64, 64)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_ujl30")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31cv2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pf23h")
+}],
+"loop": 0,
+"name": &"attack",
+"speed": 16.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_qqwal")
 }, {
 "duration": 1.0,
@@ -2259,9 +2286,11 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynsgh"]
 size = Vector2(30.526318, 41.052635)
 
-[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_vyxil"]
-radius = 14.736843
-height = 42.105267
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hed7x"]
+size = Vector2(34.736843, 41.052635)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vyxil"]
+radius = 9.473682
 
 [node name="Player" type="CharacterBody2D" unique_id=1951049836]
 scale = Vector2(0.95, 0.95)
@@ -2271,18 +2300,32 @@ script = ExtResource("1_qlg0r")
 texture_filter = 1
 scale = Vector2(1, 0.98)
 sprite_frames = SubResource("SpriteFrames_vyxil")
-animation = &"idle"
+animation = &"attack"
 autoplay = "idle"
+frame = 1
+frame_progress = 0.7413631
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=389679311]
 position = Vector2(-2.631579, 1.578948)
 shape = SubResource("RectangleShape2D_ynsgh")
 
 [node name="hurtBox" type="Area2D" parent="." unique_id=265706778]
+collision_layer = 2
+collision_mask = 16
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hurtBox" unique_id=1912729803]
 light_mask = 3
-position = Vector2(-2.1052632, 1.0526316)
-shape = SubResource("CapsuleShape2D_vyxil")
+position = Vector2(-2.6315787, 1.5789479)
+shape = SubResource("RectangleShape2D_hed7x")
 
+[node name="hitBoxP" type="Area2D" parent="." unique_id=1554432899]
+collision_layer = 4
+collision_mask = 8
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="hitBoxP" unique_id=1960429817]
+position = Vector2(22.105263, 1.0526316)
+shape = SubResource("CircleShape2D_vyxil")
+disabled = true
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
 [connection signal="area_entered" from="hurtBox" to="." method="_on_hurt_box_area_entered"]
