@@ -112,23 +112,9 @@ texture = ExtResource("2_tbgi4")
 position = Vector2(1642, 4)
 texture = ExtResource("3_85g3d")
 
-[node name="Large Tree2" type="Sprite2D" parent="." unique_id=1833488870]
-position = Vector2(2994, -192)
-texture = ExtResource("3_85g3d")
-
 [node name="Large Tree3" type="Sprite2D" parent="." unique_id=1019950865]
 position = Vector2(365, 69)
 texture = ExtResource("3_85g3d")
-
-[node name="Small Tree" type="Sprite2D" parent="." unique_id=1091969341]
-position = Vector2(2008.0002, -27.000008)
-scale = Vector2(3.3702488, 3.762589)
-texture = ExtResource("4_choun")
-
-[node name="Small Tree2" type="Sprite2D" parent="." unique_id=1477721695]
-position = Vector2(2641, -60)
-scale = Vector2(3.3702488, 3.762589)
-texture = ExtResource("4_choun")
 
 [node name="Small Tree3" type="Sprite2D" parent="." unique_id=1899612309]
 position = Vector2(1368, 5)
@@ -168,8 +154,6 @@ position = Vector2(681, 146)
 anchors_preset = 1
 anchor_left = 1.0
 anchor_right = 1.0
-offset_left = -56.0
-offset_right = 0.0
 grow_horizontal = 0
 
 [node name="Zombie" parent="." unique_id=377507129 instance=ExtResource("7_o6xl0")]

@@ -1,21 +1,14 @@
 extends Node2D
 
-
+@onready var heartsContainer = $CanvasLayer/heartsContainer
+@onready var player = $Player
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	_setup_level()
+	heartsContainer.setMaxHearts(player.maxHealth)
+	heartsContainer.updateHearts(player.currentHealth)
+	player.healthChanged.connect(heartsContainer.updateHearts)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	pass
-
-func _setup_level() -> void:
-	var enemies = $".".get_node_or_null("Enemiesgroup")
-	if enemies:
-		for enemy in enemies.get_children():
-			enemy.player_died.connect(_on_player_died)
-			
-func _on_player_died(body):
-	body.die()
-	print("Player killed")

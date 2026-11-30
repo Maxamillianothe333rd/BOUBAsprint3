@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://c8w4qdt7sywcl"]
 
-[ext_resource type="Texture2D" uid="uid://b2v5le2haceac" path="res://assets/images/objects/heart.png" id="1_650hv"]
+[ext_resource type="Script" uid="uid://c4u6ff0j7obfg" path="res://scripts/heartgui.gd" id="1_hed7x"]
+[ext_resource type="Texture2D" uid="uid://ckfks36a3p38m" path="res://assets/images/objects/heartsheet.png" id="2_hed7x"]
 
 [node name="heartGui" type="Panel" unique_id=1922326141]
 modulate = Color(1, 1, 1, 0.972549)
@@ -8,9 +9,12 @@ self_modulate = Color(1, 1, 1, 0)
 custom_minimum_size = Vector2(16, 16)
 offset_right = 16.0
 offset_bottom = 16.0
+script = ExtResource("1_hed7x")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1941955456]
 texture_filter = 1
 position = Vector2(8, 8)
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_650hv")
+texture = ExtResource("2_hed7x")
+hframes = 3
+frame = 2
