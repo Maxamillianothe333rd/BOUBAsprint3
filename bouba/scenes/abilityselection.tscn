@@ -1,0 +1,152 @@
+[gd_scene format=3 uid="uid://cs5qb8ggiva8m"]
+
+[ext_resource type="Texture2D" uid="uid://dktpau8n3j24g" path="res://assets/images/objects/prologue_background.png" id="1_er7lc"]
+[ext_resource type="Texture2D" uid="uid://vaptp4giug1c" path="res://assets/images/objects/Boubatitlescreen.png" id="2_t2dsa"]
+[ext_resource type="FontFile" uid="uid://rlonm37ex17u" path="res://assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="3_t2dsa"]
+[ext_resource type="Texture2D" uid="uid://dy0l5oieuxhmy" path="res://assets/images/objects/Fire.png" id="4_06s13"]
+[ext_resource type="Texture2D" uid="uid://dx40yv8ocntx0" path="res://assets/images/objects/Thunder.png" id="5_bo8pb"]
+[ext_resource type="Texture2D" uid="uid://crfhditdr1p2x" path="res://assets/images/objects/Wind.png" id="6_dndqs"]
+[ext_resource type="Texture2D" uid="uid://bmp4ut0a1jiwq" path="res://assets/images/objects/Ice.png" id="7_qgnyt"]
+[ext_resource type="Texture2D" uid="uid://c5crb76diwbk2" path="res://assets/images/objects/Water.png" id="8_octnp"]
+[ext_resource type="Texture2D" uid="uid://cpqj8vvck0ixk" path="res://assets/images/objects/Void.png" id="9_vo5vn"]
+[ext_resource type="Texture2D" uid="uid://c31wl4x4jprqm" path="res://assets/images/objects/Light.png" id="10_a7mmo"]
+[ext_resource type="Texture2D" uid="uid://b5sgf406pjsyj" path="res://assets/images/objects/Nahbro.png" id="11_333cy"]
+
+[node name="Control" type="Control" unique_id=1415889587]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1126970652]
+texture_filter = 1
+position = Vector2(142, 113.99999)
+scale = Vector2(0.13536729, 0.13536729)
+texture = ExtResource("1_er7lc")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1854298626]
+texture_filter = 1
+position = Vector2(128, 105)
+texture = ExtResource("2_t2dsa")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=967355701]
+layout_mode = 0
+offset_top = 97.0
+offset_right = 256.0
+offset_bottom = 232.0
+color = Color(0.06666667, 0.14901961, 0.8901961, 1)
+
+[node name="Button" type="Button" parent="." unique_id=1959245774]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 99.0
+offset_right = 48.0
+offset_bottom = 122.0
+theme_override_fonts/font = ExtResource("3_t2dsa")
+text = "Back"
+
+[node name="Label" type="Label" parent="." unique_id=1338716792]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 100.0
+offset_right = 216.0
+offset_bottom = 123.0
+theme_override_fonts/font = ExtResource("3_t2dsa")
+text = "Pick an Ability"
+
+[node name="Fire" type="Button" parent="." unique_id=1171660397]
+texture_filter = 1
+layout_mode = 0
+offset_left = 2.0000076
+offset_top = 119.99999
+offset_right = 74.00001
+offset_bottom = 192.0
+scale = Vector2(0.7, 0.7)
+icon = ExtResource("4_06s13")
+flat = true
+
+[node name="Thunder" type="Button" parent="." unique_id=67551716]
+texture_filter = 1
+layout_mode = 0
+offset_left = 51.0
+offset_top = 119.99999
+offset_right = 123.0
+offset_bottom = 192.0
+scale = Vector2(0.7, 0.7)
+icon = ExtResource("5_bo8pb")
+flat = true
+
+[node name="Wind" type="Button" parent="." unique_id=1300367884]
+texture_filter = 1
+layout_mode = 0
+offset_left = 142.00002
+offset_top = 119.99999
+offset_right = 214.00002
+offset_bottom = 192.0
+scale = Vector2(0.7, 0.7)
+icon = ExtResource("6_dndqs")
+flat = true
+
+[node name="Freeze" type="Button" parent="." unique_id=809064199]
+texture_filter = 1
+layout_mode = 0
+offset_left = 191.0
+offset_top = 119.99999
+offset_right = 263.0
+offset_bottom = 192.0
+scale = Vector2(0.7, 0.7)
+icon = ExtResource("7_qgnyt")
+flat = true
+
+[node name="Water" type="Button" parent="." unique_id=616005157]
+texture_filter = 1
+layout_mode = 0
+offset_left = 52.000015
+offset_top = 170.0
+offset_right = 124.000015
+offset_bottom = 242.00002
+scale = Vector2(0.7, 0.7)
+icon = ExtResource("8_octnp")
+flat = true
+
+[node name="Darkness" type="Button" parent="." unique_id=969204759]
+texture_filter = 1
+layout_mode = 0
+offset_left = 96.99999
+offset_top = 170.0
+offset_right = 169.0
+offset_bottom = 242.00002
+scale = Vector2(0.7, 0.7)
+icon = ExtResource("9_vo5vn")
+flat = true
+
+[node name="Heaven" type="Button" parent="." unique_id=301921207]
+texture_filter = 1
+layout_mode = 0
+offset_left = 143.0
+offset_top = 170.0
+offset_right = 215.0
+offset_bottom = 242.00002
+scale = Vector2(0.7, 0.7)
+icon = ExtResource("10_a7mmo")
+flat = true
+
+[node name="NoThanks" type="Button" parent="." unique_id=1417651433]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = 8.0
+offset_right = 41.0
+offset_bottom = 80.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(0.7, 0.7)
+icon = ExtResource("11_333cy")
+flat = true

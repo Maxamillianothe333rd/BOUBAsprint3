@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://ds3khx7oavupv"]
+
+[ext_resource type="Script" uid="uid://3payisre8unb" path="res://scripts/title.gd" id="1_p6dhs"]
+[ext_resource type="Texture2D" uid="uid://dktpau8n3j24g" path="res://assets/images/objects/prologue_background.png" id="2_pyl7j"]
+[ext_resource type="Texture2D" uid="uid://vaptp4giug1c" path="res://assets/images/objects/Boubatitlescreen.png" id="3_b3w7a"]
+
+[node name="Title" type="Control" unique_id=2127144383]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_p6dhs")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1408262319]
+texture_filter = 1
+position = Vector2(142, 113.99999)
+scale = Vector2(0.13536729, 0.13536729)
+texture = ExtResource("2_pyl7j")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1641941028]
+texture_filter = 1
+position = Vector2(128, 105)
+texture = ExtResource("3_b3w7a")
+
+[node name="Start" type="Button" parent="." unique_id=1967772112]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 93.0
+offset_top = 99.0
+offset_right = 163.0
+offset_bottom = 116.0
+
+[node name="Settings" type="Button" parent="." unique_id=223241400]
+self_modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+offset_left = 82.0
+offset_top = 124.0
+offset_right = 177.0
+offset_bottom = 141.0
+
+[connection signal="pressed" from="Start" to="." method="_on_start_pressed"]
+[connection signal="pressed" from="Settings" to="." method="_on_settings_pressed"]
