@@ -1482,7 +1482,7 @@ animations = [{
 "duration": 1.0,
 "texture": SubResource("AtlasTexture_5wtio")
 }],
-"loop": 1,
+"loop": 0,
 "name": &"game over",
 "speed": 16.0
 }, {
@@ -2300,10 +2300,8 @@ script = ExtResource("1_qlg0r")
 texture_filter = 1
 scale = Vector2(1, 0.98)
 sprite_frames = SubResource("SpriteFrames_vyxil")
-animation = &"attack"
+animation = &"game over"
 autoplay = "idle"
-frame = 1
-frame_progress = 0.7413631
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=389679311]
 position = Vector2(-2.631579, 1.578948)
