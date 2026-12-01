@@ -44,8 +44,6 @@ func take_damage(damage):
 		health = 0
 		dead = true
 		$hitBox/CollisionShape2D.set_deferred("disabled", true)
-		
-
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area == Global.playerHurtbox:
