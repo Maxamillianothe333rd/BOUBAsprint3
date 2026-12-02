@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://gpnyjffvexvc"]
+
+[ext_resource type="Script" uid="uid://ccm8rrst5y4nf" path="res://scripts/control.gd" id="1_ihl6s"]
+[ext_resource type="Texture2D" uid="uid://dktpau8n3j24g" path="res://assets/images/objects/prologue_background.png" id="2_jlst0"]
+[ext_resource type="Texture2D" uid="uid://vaptp4giug1c" path="res://assets/images/objects/Boubatitlescreen.png" id="3_dloai"]
+[ext_resource type="FontFile" uid="uid://rlonm37ex17u" path="res://assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="4_k6bol"]
+
+[node name="Control" type="Control" unique_id=242511663]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ihl6s")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1607810643]
+texture_filter = 1
+position = Vector2(142, 113.99999)
+scale = Vector2(0.13536729, 0.13536729)
+texture = ExtResource("2_jlst0")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1144080680]
+texture_filter = 1
+position = Vector2(128, 105)
+texture = ExtResource("3_dloai")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=2044242855]
+layout_mode = 0
+offset_top = 97.0
+offset_right = 256.0
+offset_bottom = 232.0
+color = Color(0.06666667, 0.14901961, 0.8901961, 1)
+
+[node name="Label" type="Label" parent="." unique_id=1438973330]
+layout_mode = 0
+offset_left = 87.0
+offset_top = 99.0
+offset_right = 162.0
+offset_bottom = 122.0
+theme_override_fonts/font = ExtResource("4_k6bol")
+text = "Controls"
+
+[node name="Label2" type="Label" parent="." unique_id=123675881]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 121.0
+offset_right = 168.0
+offset_bottom = 144.0
+theme_override_fonts/font = ExtResource("4_k6bol")
+text = "<- & ->: Movement"
+
+[node name="Label3" type="Label" parent="." unique_id=1975822337]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 144.0
+offset_right = 168.0
+offset_bottom = 167.0
+theme_override_fonts/font = ExtResource("4_k6bol")
+text = "Space: Jump"
+
+[node name="Label4" type="Label" parent="." unique_id=1747630383]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 166.0
+offset_right = 168.0
+offset_bottom = 189.0
+theme_override_fonts/font = ExtResource("4_k6bol")
+text = "Z: Punch"
+
+[node name="Button" type="Button" parent="." unique_id=737048452]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 195.0
+offset_right = 252.0
+offset_bottom = 212.0
+theme_override_fonts/font = ExtResource("4_k6bol")
+theme_override_font_sizes/font_size = 10
+text = "Yeah that's great can I play the game now"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
