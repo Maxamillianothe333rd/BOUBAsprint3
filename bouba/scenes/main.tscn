@@ -217,13 +217,13 @@ tile_set = SubResource("TileSet_vyxil")
 rendering_quadrant_size = 32
 
 [node name="Brainwashed" parent="." unique_id=12700795 instance=ExtResource("6_tefeu")]
-position = Vector2(2443, 18)
+position = Vector2(2217, 18)
 
 [node name="Brainwashed2" parent="." unique_id=860928736 instance=ExtResource("6_tefeu")]
-position = Vector2(2795, -14)
+position = Vector2(2779, -14)
 
 [node name="Brainwashed3" parent="." unique_id=165273928 instance=ExtResource("6_tefeu")]
-position = Vector2(3531, -174)
+position = Vector2(3325, -173)
 
 [node name="Brainwashed4" parent="." unique_id=537546452 instance=ExtResource("6_tefeu")]
 position = Vector2(4328, -334)

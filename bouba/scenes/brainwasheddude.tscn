@@ -132,6 +132,20 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vyxil"]
 size = Vector2(32, 33)
 
+[sub_resource type="GDScript" id="GDScript_qcrie"]
+script/source = "extends CollisionShape2D
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	pass # Replace with function body.
+
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass
+"
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ynsgh"]
 size = Vector2(41, 34)
 
@@ -148,6 +162,7 @@ autoplay = "Chasing"
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=819183972]
 position = Vector2(-1, -2.5)
 shape = SubResource("RectangleShape2D_vyxil")
+script = SubResource("GDScript_qcrie")
 
 [node name="hitBox" type="Area2D" parent="." unique_id=428791069]
 collision_layer = 24

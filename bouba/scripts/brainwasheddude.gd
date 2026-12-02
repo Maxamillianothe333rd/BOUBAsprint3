@@ -14,7 +14,7 @@ func add_gravity(delta):
 
 func move_enemy():
 	velocity.x = SPEED * direction
-
+	
 func reverse_direction():
 	if is_on_wall():
 		direction = -direction
@@ -35,8 +35,6 @@ func _physics_process(delta: float) -> void:
 		self.queue_free()
 	move_and_slide()
 	reverse_direction()
-
-
 
 func _on_hit_box_area_entered(area: Area2D) -> void:
 	if area == Global.playerHurtbox:
