@@ -7,6 +7,7 @@ var direction = -1
 var health = 5
 var dead = false
 var taking_damage = false
+var is_active = false
 
 func add_gravity(delta):
 	if not is_on_floor():

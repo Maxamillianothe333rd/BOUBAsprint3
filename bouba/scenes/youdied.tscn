@@ -1,0 +1,87 @@
+[gd_scene format=3 uid="uid://dyf4fnq85sttj"]
+
+[ext_resource type="Script" uid="uid://bq6vjl7hulodx" path="res://scripts/youdied.gd" id="1_c14g1"]
+[ext_resource type="Texture2D" uid="uid://dktpau8n3j24g" path="res://assets/images/objects/prologue_background.png" id="1_ymxg0"]
+[ext_resource type="FontFile" uid="uid://rlonm37ex17u" path="res://assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="2_c14g1"]
+
+[node name="Youdied" type="Control" unique_id=1955095110]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_c14g1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=83075191]
+texture_filter = 1
+position = Vector2(142, 113.99999)
+scale = Vector2(0.13536729, 0.13536729)
+texture = ExtResource("1_ymxg0")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=345312913]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = -49.0
+offset_right = 25.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.41, 1.41)
+color = Color(0.06666667, 0.14901961, 0.8901961, 1)
+
+[node name="Label" type="Label" parent="." unique_id=384988659]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.5
+offset_top = -44.0
+offset_right = 37.5
+offset_bottom = -21.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_c14g1")
+text = "You Died"
+
+[node name="Restart" type="Button" parent="." unique_id=1598597733]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -17.0
+offset_right = 37.0
+offset_bottom = 6.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_c14g1")
+text = "Restart"
+
+[node name="Button2" type="Button" parent="." unique_id=63744060]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = 14.0
+offset_right = 37.0
+offset_bottom = 37.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_c14g1")
+text = "Quit"
+
+[connection signal="pressed" from="Restart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

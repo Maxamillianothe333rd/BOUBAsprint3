@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://dsqvbp3om3da6"]
+
+[ext_resource type="Texture2D" uid="uid://dktpau8n3j24g" path="res://assets/images/objects/prologue_background.png" id="1_p8sko"]
+[ext_resource type="Script" uid="uid://qmtfelfybqpm" path="res://scripts/youwin.gd" id="1_qv006"]
+[ext_resource type="FontFile" uid="uid://rlonm37ex17u" path="res://assets/Fonts/VCR_OSD_MONO_1.001.ttf" id="2_hnagg"]
+
+[node name="Youwin" type="Control" unique_id=1157810103]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_qv006")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=797849523]
+texture_filter = 1
+position = Vector2(142, 113.99999)
+scale = Vector2(0.13536729, 0.13536729)
+texture = ExtResource("1_p8sko")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=543958348]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = -49.0
+offset_right = 25.0
+offset_bottom = 23.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(1.41, 1.41)
+color = Color(0.06666667, 0.14901961, 0.8901961, 1)
+
+[node name="Label" type="Label" parent="." unique_id=576018124]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -43.0
+offset_right = 38.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_hnagg")
+text = "You Win!"
+
+[node name="Label2" type="Label" parent="." unique_id=341499015]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 87.0
+offset_right = 243.0
+offset_bottom = 110.0
+theme_override_fonts/font = ExtResource("2_hnagg")
+theme_override_font_sizes/font_size = 3
+text = "...now to figure out what happened to all those people..."
+
+[node name="Button" type="Button" parent="." unique_id=1714923396]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 115.0
+offset_right = 223.0
+offset_bottom = 138.0
+scale = Vector2(0.7, 0.7)
+theme_override_fonts/font = ExtResource("2_hnagg")
+text = "Return to Title"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

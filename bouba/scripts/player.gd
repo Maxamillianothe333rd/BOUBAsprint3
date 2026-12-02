@@ -14,6 +14,7 @@ var dead: bool
 var attackType: String
 var currentAttack: bool
 var cantakedamage: bool
+@export var falllimity := 416
 
 func _ready() -> void:
 	currentAttack = false
@@ -23,6 +24,12 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	Global.playerHurtbox = hitboxp
 	# animation
+	if !dead and global_position.y > falllimity:
+		currentHealth = 0
+		dead = true
+		Global.playerAlive = false
+		await get_tree().create_timer(3.0).timeout
+		get_tree().change_scene_to_file("res://scenes/youdied.tscn")
 	if !dead:
 		if is_on_floor() and !currentAttack:
 			if velocity.x > 1 or velocity.x < -1:
@@ -96,6 +103,8 @@ func _on_hurt_box_area_entered(area: Area2D) -> void:
 				dead = true
 				Global.playerAlive = false
 				death_animation()
+				await get_tree().create_timer(3.0).timeout
+				get_tree().change_scene_to_file("res://scenes/youdied.tscn")
 			healthChanged.emit(currentHealth)
 			take_damage_cooldown(1.0)
 	
@@ -104,6 +113,8 @@ func death_animation():
 	
 func take_damage_cooldown(wait_time):
 	cantakedamage = false
+	if !is_inside_tree():
+		return
 	await get_tree().create_timer(wait_time).timeout
 	cantakedamage = true
 

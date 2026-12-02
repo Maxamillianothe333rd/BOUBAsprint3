@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://bogl24ywaur7j"]
+
+[ext_resource type="AudioStream" uid="uid://cvlp5ih6k45ey" path="res://assets/music/royaltyfreemyass.mp3" id="1_05ggv"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1451515574]
+stream = ExtResource("1_05ggv")
+volume_db = -10.0
+autoplay = true

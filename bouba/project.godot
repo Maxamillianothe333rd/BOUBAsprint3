@@ -11,13 +11,14 @@ config_version=5
 [application]
 
 config/name="Bouba"
-run/main_scene="uid://cslvjofkh14jp"
+run/main_scene="uid://ds3khx7oavupv"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
 Global="*uid://clpr2j87lwf7h"
+Music="*uid://bogl24ywaur7j"
 
 [display]
 
