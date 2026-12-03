@@ -21,7 +21,7 @@ func reverse_direction():
 		
 func _physics_process(delta: float) -> void:
 	if !dead:
-		animated_sprite_2d.play("Chasing")
+		animated_sprite_2d.play("walking")
 		if direction == 1:
 			animated_sprite_2d.flip_h = true
 		elif direction == -1:
@@ -30,7 +30,7 @@ func _physics_process(delta: float) -> void:
 		move_enemy()
 	elif dead:
 		velocity.x = 0
-		animated_sprite_2d.play("Death")
+		animated_sprite_2d.play("death")
 		await get_tree().create_timer(1.0).timeout
 		self.queue_free()
 	move_and_slide()
