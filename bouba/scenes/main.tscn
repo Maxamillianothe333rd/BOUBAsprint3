@@ -13,6 +13,50 @@
 [ext_resource type="PackedScene" uid="uid://b7d6xpldfco2i" path="res://scenes/zombie.tscn" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://b0dppyt5iawwp" path="res://scenes/hearts.tscn" id="8_tipki"]
 [ext_resource type="PackedScene" uid="uid://bg7tji3qns3mf" path="res://scenes/muscle_man.tscn" id="13_trceg"]
+[ext_resource type="Texture2D" uid="uid://bri5q0fvfe56q" path="res://assets/images/objects/flower.png" id="14_a8y0u"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jkv2x"]
+atlas = ExtResource("14_a8y0u")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jbj1t"]
+atlas = ExtResource("14_a8y0u")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_muem4"]
+atlas = ExtResource("14_a8y0u")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dp3eg"]
+atlas = ExtResource("14_a8y0u")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0ld40"]
+atlas = ExtResource("14_a8y0u")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lld7t"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jkv2x")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jbj1t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_muem4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dp3eg")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0ld40")
+}],
+"loop": 1,
+"name": &"flower",
+"speed": 16.0
+}]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fa5r7"]
 size = Vector2(27, 9)
@@ -184,6 +228,15 @@ texture_filter = 1
 position = Vector2(4032.0002, -392)
 scale = Vector2(3, 3)
 texture = ExtResource("6_trceg")
+
+[node name="Flower" type="AnimatedSprite2D" parent="." unique_id=720816366]
+light_mask = 513
+visibility_layer = 512
+position = Vector2(1406, 44)
+sprite_frames = SubResource("SpriteFrames_lld7t")
+animation = &"flower"
+frame = 1
+frame_progress = 0.97853386
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1719118885]
 position = Vector2(-73, 0)

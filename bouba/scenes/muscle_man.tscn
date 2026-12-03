@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://bg7tji3qns3mf"]
 
+[ext_resource type="Script" uid="uid://krcluaf0mk5i" path="res://scripts/muscle_man.gd" id="1_0rs7i"]
 [ext_resource type="Texture2D" uid="uid://up1s74oea505" path="res://assets/images/enemy/sheets/muscle_man/muscle_man_death.png" id="1_vh6om"]
 [ext_resource type="Texture2D" uid="uid://b7ram176reuyj" path="res://assets/images/enemy/sheets/muscle_man/muscle_man_walking.png" id="2_0rs7i"]
 
@@ -170,6 +171,7 @@ size = Vector2(41, 57)
 size = Vector2(28, 57.5)
 
 [node name="Muscle Man" type="CharacterBody2D" unique_id=1352817779]
+script = ExtResource("1_0rs7i")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1182519760]
 sprite_frames = SubResource("SpriteFrames_c8ape")
@@ -187,3 +189,5 @@ shape = SubResource("RectangleShape2D_lld7t")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="hitBox" unique_id=988820425]
 position = Vector2(-16, -2.75)
 shape = SubResource("RectangleShape2D_c8ape")
+
+[connection signal="area_entered" from="hitBox" to="." method="_on_hit_box_area_entered"]
