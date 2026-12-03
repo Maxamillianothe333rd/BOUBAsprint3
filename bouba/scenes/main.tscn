@@ -12,7 +12,6 @@
 [ext_resource type="Texture2D" uid="uid://l6w1ipg11d4l" path="res://assets/images/objects/Housethree.png" id="6_trceg"]
 [ext_resource type="PackedScene" uid="uid://b7d6xpldfco2i" path="res://scenes/zombie.tscn" id="7_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://b0dppyt5iawwp" path="res://scenes/hearts.tscn" id="8_tipki"]
-[ext_resource type="PackedScene" uid="uid://bg7tji3qns3mf" path="res://scenes/muscle_man.tscn" id="13_trceg"]
 [ext_resource type="Texture2D" uid="uid://bri5q0fvfe56q" path="res://assets/images/objects/flower.png" id="14_a8y0u"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_jkv2x"]
@@ -298,8 +297,5 @@ position = Vector2(580, 141)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Winzone" unique_id=1832893654]
 position = Vector2(4320.5, -397.5)
 shape = SubResource("RectangleShape2D_vyxil")
-
-[node name="Muscle Man" parent="." unique_id=1352817779 instance=ExtResource("13_trceg")]
-position = Vector2(3922, -346)
 
 [connection signal="body_entered" from="Winzone" to="." method="_on_winzone_body_entered"]
