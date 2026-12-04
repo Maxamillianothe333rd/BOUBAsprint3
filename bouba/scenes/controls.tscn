@@ -48,7 +48,7 @@ offset_top = 121.0
 offset_right = 168.0
 offset_bottom = 144.0
 theme_override_fonts/font = ExtResource("4_k6bol")
-text = "<- & ->: Movement"
+text = "< & >: Movement"
 
 [node name="Label3" type="Label" parent="." unique_id=1975822337]
 layout_mode = 0
@@ -57,7 +57,7 @@ offset_top = 144.0
 offset_right = 168.0
 offset_bottom = 167.0
 theme_override_fonts/font = ExtResource("4_k6bol")
-text = "Space: Jump"
+text = "Up Arrow: Jump"
 
 [node name="Label4" type="Label" parent="." unique_id=1747630383]
 layout_mode = 0
